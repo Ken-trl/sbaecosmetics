@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - SBAE Cosmetics</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="cart.js"></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="./images/logo.png" alt="SBAE Cosmetics Logo" class="logo-img">
+            <span>SBAE COSMETICS</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html#landing">Home</a></li>
+                <li><a href="index.html#products">Products</a></li>
+                <li><a href="index.html#connect">Connect With Us</a></li>
+                <li><a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="my-orders.html">📦 My Orders</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CART SECTION -->
+    <main class="cart-container">
+        <h2>Your Shopping Cart</h2>
+        <div id="cart-items" class="cart-items"></div>
+
+        <!-- Summary Section -->
+        <div class="cart-summary">
+            <p>Subtotal: ₱<span id="cart-subtotal">0</span></p>
+            <p>Shipping: ₱<span id="cart-shipping">0</span></p>
+            <h3>Grand Total: ₱<span id="cart-total">0</span></h3>
+        </div>
+
+        <!-- Checkout Section -->
+        <form id="checkout-form" class="checkout-form">
+            <h3>Checkout</h3>
+            <button type="submit" class="checkout-btn">Proceed to Checkout</button>
+        </form>
+    </main>
+
+    <!-- GCash QR Modal -->
+    <div id="gcash-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+            <h2 id="modal-title">Pay with GCash</h2>
+
+            <div class="modal-body">
+                <p class="modal-instruction">Scan the QR code below using your GCash app. Amount and order details are shown.</p>
+
+                <div class="qr-box">
+                    <img id="gcash-qr-img" src="./images/gcash-qr.png" alt="GCash QR" onerror="this.src='./images/placeholder.png'">
+                </div>
+
+                <div class="order-info">
+                    <p><strong>Order ID:</strong> <span id="order-id"></span></p>
+                    <p><strong>Amount:</strong> ₱<span id="order-amount"></span></p>
+                    <p><strong>GCash Name / Phone:</strong> <span id="gcash-account">Your GCash Name / 09XXXXXXXXX</span></p>
+                </div>
+
+                <label for="txn-ref">Transaction Reference:</label>
+                <input id="txn-ref" type="text" placeholder="GCash reference (e.g. 1234567890)" required>
+
+                <label for="customer-name">Full Name:</label>
+                <input id="customer-name" type="text" placeholder="Your Name" required>
+
+                <label for="customer-email">Email:</label>
+                <input id="customer-email" type="email" placeholder="Your Email" required>
+
+                <label for="customer-address">Complete Shipping Address:</label>
+                <textarea id="customer-address" placeholder="Street, City, Province, ZIP" required></textarea>
+            </div>
+
+            <!-- Buttons at the bottom -->
+            <div class="modal-footer">
+                <button id="copy-amount" class="btn small">Copy Amount</button>
+                <button id="paid-btn" class="btn primary">I have paid</button>
+            </div>
+
+            <p class="modal-note">After scanning and paying, please enter your transaction reference or tap "I have paid". We'll save this order for your records.</p>
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 SBAE Cosmetics. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

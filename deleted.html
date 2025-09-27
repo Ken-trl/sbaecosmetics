@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deleted Orders - SBAE Cosmetics</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #dc3545;
+            color: #fff;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        button {
+            padding: 0.4rem 0.8rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-right: 5px;
+        }
+
+        .restore-btn {
+            background: #28a745;
+            color: #fff;
+        }
+
+            .restore-btn:hover {
+                background: #218838;
+            }
+
+        .delete-btn {
+            background: #6c757d;
+            color: #fff;
+        }
+
+            .delete-btn:hover {
+                background: #5a6268;
+            }
+
+        @media (max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+                thead tr {
+                    display: none;
+                }
+
+                tbody tr {
+                    margin-bottom: 1rem;
+                    background: #fff;
+                    padding: 1rem;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+                }
+
+            td {
+                display: flex;
+                justify-content: space-between;
+                padding: 0.5rem 0;
+            }
+
+                td::before {
+                    content: attr(data-label);
+                    font-weight: 600;
+                    color: #555;
+                }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Deleted Orders - SBAE Cosmetics</h1>
+    </header>
+
+    <main>
+        <h2>Trash / Deleted Orders</h2>
+        <table id="deleted-orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Shipping Address</th>
+                    <th>Items</th>
+                    <th>Amount</th>
+                    <th>Transaction Reference</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Deleted orders dynamically inserted here -->
+            </tbody>
+        </table>
+    </main>
+
+    <footer style="text-align:center; padding:1rem; background:#dc3545; color:#fff;">
+        &copy; 2025 SBAE Cosmetics
+    </footer>
+
+    <script src="deleted.js"></script>
+</body>
+</html>
